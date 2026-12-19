@@ -1,0 +1,17 @@
+[Unit]
+Description=OS course system monitor
+
+[Service]
+Type=exec
+User=osmon-162203
+Group=osmon-162203
+WorkingDirectory=/opt/os-course-monitor
+ExecStart=/opt/os-course-monitor/monitor.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
